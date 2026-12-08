@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #18352b;
+            background: #eef5f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 1.5rem;
+        }
+
+        .game-card {
+            width: min(100%, 560px);
+            padding: 2.5rem;
+            text-align: center;
+            background: #fff;
+            border: 1px solid #d8e5dc;
+            border-radius: 1.25rem;
+            box-shadow: 0 1rem 2.5rem rgb(24 53 43 / 12%);
+        }
+
+        h1 { margin: 0 0 0.5rem; }
+        .intro { margin: 0 0 1.75rem; color: #52675c; }
+
+        .players {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .player h2 { font-size: 1.1rem; }
+
+        .die {
+            width: 110px;
+            height: 110px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+            color: #fff;
+            background: #176b4c;
+            border-radius: 1.25rem;
+            font-size: 4rem;
+            line-height: 1;
+            box-shadow: inset 0 -7px 0 rgb(0 0 0 / 12%);
+        }
+
+        .die.rolling { animation: tumble 450ms ease-in-out; }
+
+        @keyframes tumble {
+            0% { transform: rotate(0) scale(1); }
+            45% { transform: rotate(180deg) scale(0.82); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        button {
+            padding: 0.85rem 1.5rem;
+            border: 0;
+            border-radius: 999px;
+            color: #fff;
+            background: #176b4c;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover { background: #10543b; }
+        button:focus-visible { outline: 3px solid #e3a52f; outline-offset: 3px; }
+
+        #result {
+            min-height: 1.5em;
+            margin: 1.25rem 0 0;
+            font-weight: 600;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="game-card">
+        <h1>Dice Roller</h1>
+        <p class="intro">Roll against the computer. The higher number wins!</p>
+        <div class="players">
+            <section class="player" aria-label="Your roll">
+                <h2>You</h2>
+                <div class="die" id="player-die" role="img" aria-label="Your die is ready">⚀</div>
+            </section>
+            <section class="player" aria-label="Computer's roll">
+                <h2>Computer</h2>
+                <div class="die" id="computer-die" role="img" aria-label="Computer's die is ready">⚀</div>
+            </section>
+        </div>
+        <button id="roll-button" type="button">Roll the dice</button>
+        <p id="result" aria-live="polite">Ready when you are!</p>
+    </main>
+
+    <script>
+        const playerDie = document.querySelector("#player-die");
+        const computerDie = document.querySelector("#computer-die");
+        const result = document.querySelector("#result");
+        const rollButton = document.querySelector("#roll-button");
+        const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+        rollButton.addEventListener("click", () => {
+            const playerRoll = Math.floor(Math.random() * 6) + 1;
+            const computerRoll = Math.floor(Math.random() * 6) + 1;
+
+            [[playerDie, playerRoll], [computerDie, computerRoll]].forEach(([die, roll]) => {
+                die.classList.remove("rolling");
+                void die.offsetWidth;
+                die.classList.add("rolling");
+                die.textContent = faces[roll - 1];
+                die.setAttribute("aria-label", `Die showing ${roll}`);
+            });
+
+            if (playerRoll > computerRoll) {
+                result.textContent = `You rolled ${playerRoll}; the computer rolled ${computerRoll}. You win!`;
+            } else if (computerRoll > playerRoll) {
+                result.textContent = `You rolled ${playerRoll}; the computer rolled ${computerRoll}. The computer wins!`;
+            } else {
+                result.textContent = `You both rolled ${playerRoll}. It's a tie!`;
+            }
+        });
+    </script>
+</body>
+</html>

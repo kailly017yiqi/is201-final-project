@@ -1,0 +1,106 @@
+/* Styles for the standalone IS 201 page. */
+body {
+    margin: 0;
+    background-color: #f2f5f1;
+    color: #202b24;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+}
+
+a {
+    color: #00694e;
+}
+
+a:hover,
+a:focus {
+    color: #003e2e;
+}
+
+.page-header,
+.page-footer {
+    padding: 2rem max(1.25rem, calc((100% - 850px) / 2));
+    background-color: #173b2d;
+    color: #f5f7f4;
+}
+
+.page-header h1 {
+    margin-top: 0;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.page-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-header a,
+.page-footer a {
+    color: #d6efdf;
+}
+
+main {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 3rem;
+}
+
+.content-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #ffffff;
+    border-left: 5px solid #6a9b75;
+    border-radius: 0.4rem;
+    box-shadow: 0 4px 16px rgb(48 35 38 / 8%);
+}
+
+.is201-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 0.35rem;
+}
+
+.image-caption {
+    color: #665b58;
+    font-size: 0.9rem;
+}
+
+.video-frame,
+.tableau-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #171313;
+}
+
+.video-frame {
+    aspect-ratio: 16 / 9;
+}
+
+.tableau-frame {
+    min-height: 650px;
+}
+
+.video-frame iframe,
+.tableau-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.page-footer {
+    text-align: center;
+}
+
+.page-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+}
